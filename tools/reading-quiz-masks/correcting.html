@@ -1,0 +1,10 @@
+<script>
+    // /base/10001/exam/itemset/R21037/html5_files/index.html?token=67bf2a80adb0cf1f692b88c73e8e17d8&qnum=2&timestamp=1626357871
+    let urlParams = new URLSearchParams(window.location.search);
+    var token = urlParams.getAll("token").toString();
+    var qnum = urlParams.getAll("qnum").toString();
+    //var timestamp = urlParams.getAll("timestamp").toString();
+
+    //location.href = 'index.html?token=' + token + '&qnum='+qnum;
+    location.href = `index.html?token=${token}&qnum=${qnum}&ifBlockEditing=true`;
+</script>

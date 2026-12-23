@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyHV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="fieldHV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a16207"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#skyHV)"/>
+
+  <!-- Sun -->
+  <circle cx="330" cy="70" r="28" fill="#fde047"/>
+  <circle cx="330" cy="70" r="36" fill="#fde047" opacity="0.3"/>
+
+  <!-- Clouds -->
+  <g fill="#ffffff" opacity="0.85">
+    <ellipse cx="80" cy="60" rx="28" ry="10"/>
+    <ellipse cx="105" cy="55" rx="22" ry="9"/>
+    <ellipse cx="230" cy="80" rx="26" ry="9"/>
+  </g>
+
+  <!-- Distant mountains -->
+  <path d="M0 180 L 60 140 L 110 170 L 170 130 L 230 165 L 290 135 L 360 170 L 400 150 L 400 220 L 0 220 Z" fill="#6b7f7a" opacity="0.7"/>
+  <path d="M0 200 L 70 175 L 140 195 L 200 170 L 270 195 L 340 180 L 400 200 L 400 230 L 0 230 Z" fill="#4b6359" opacity="0.7"/>
+
+  <!-- Onion field rows -->
+  <rect x="0" y="220" width="400" height="180" fill="url(#fieldHV)"/>
+  <g stroke="#5c3a12" stroke-width="2" fill="none">
+    <path d="M 0 250 Q 200 246 400 252"/>
+    <path d="M 0 275 Q 200 272 400 278"/>
+    <path d="M 0 305 Q 200 302 400 308"/>
+    <path d="M 0 340 Q 200 337 400 343"/>
+  </g>
+
+  <!-- Scattered onion bulbs in field -->
+  <g>
+    <ellipse cx="50" cy="258" rx="8" ry="6" fill="#f5d28f"/>
+    <ellipse cx="90" cy="252" rx="7" ry="5" fill="#f5d28f"/>
+    <ellipse cx="140" cy="258" rx="8" ry="6" fill="#f5d28f"/>
+    <ellipse cx="300" cy="250" rx="8" ry="6" fill="#f5d28f"/>
+    <ellipse cx="340" cy="258" rx="7" ry="5" fill="#f5d28f"/>
+
+    <ellipse cx="30" cy="285" rx="9" ry="6" fill="#f5d28f"/>
+    <ellipse cx="80" cy="290" rx="9" ry="6" fill="#f5d28f"/>
+    <ellipse cx="260" cy="288" rx="9" ry="6" fill="#f5d28f"/>
+    <ellipse cx="330" cy="292" rx="8" ry="6" fill="#f5d28f"/>
+    <ellipse cx="370" cy="286" rx="7" ry="5" fill="#f5d28f"/>
+
+    <ellipse cx="40" cy="320" rx="10" ry="7" fill="#f5d28f"/>
+    <ellipse cx="340" cy="322" rx="10" ry="7" fill="#f5d28f"/>
+    <ellipse cx="380" cy="318" rx="9" ry="6" fill="#f5d28f"/>
+  </g>
+
+  <!-- Farmer stooping in center -->
+  <g transform="translate(200 280)">
+    <!-- Conical hat -->
+    <path d="M -28 -30 L 0 -58 L 28 -30 Z" fill="#d9a441" stroke="#8b5a2b" stroke-width="2"/>
+    <ellipse cx="0" cy="-30" rx="30" ry="4" fill="#c58236"/>
+    <!-- Head -->
+    <ellipse cx="0" cy="-18" rx="10" ry="9" fill="#f4c28a"/>
+    <!-- Body bending forward -->
+    <path d="M -18 -14 Q -10 0 0 12 Q 10 0 18 -14 L 22 10 Q 10 18 -10 18 Q -22 10 -18 -14 Z" fill="#3b82f6"/>
+    <!-- Arms reaching down -->
+    <path d="M -12 0 Q -20 20 -10 30" stroke="#f4c28a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M 12 0 Q 20 20 10 30" stroke="#f4c28a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- Basket -->
+    <path d="M -18 32 L -22 50 L 22 50 L 18 32 Z" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+    <line x1="-18" y1="38" x2="18" y2="38" stroke="#78350f" stroke-width="1"/>
+    <line x1="-20" y1="44" x2="20" y2="44" stroke="#78350f" stroke-width="1"/>
+    <!-- Onions in basket -->
+    <ellipse cx="-8" cy="34" rx="6" ry="4" fill="#f5d28f"/>
+    <ellipse cx="4" cy="32" rx="6" ry="4" fill="#f5d28f"/>
+    <ellipse cx="12" cy="36" rx="5" ry="4" fill="#f5d28f"/>
+    <!-- Pants -->
+    <path d="M -14 14 L -12 30 L -2 30 L 0 14 Z" fill="#1e40af"/>
+    <path d="M 14 14 L 12 30 L 2 30 L 0 14 Z" fill="#1e40af"/>
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="40" text-anchor="middle" font-family="'Microsoft JhengHei', 'PingFang TC', sans-serif" font-size="26" font-weight="900" fill="#1e3a5f">恆春三寶思想起</text>
+  <text x="200" y="60" text-anchor="middle" font-family="'Microsoft JhengHei', 'PingFang TC', sans-serif" font-size="14" font-weight="600" fill="#1e3a5f" opacity="0.8">蔥農工作體驗</text>
+</svg>

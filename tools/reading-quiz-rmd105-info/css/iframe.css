@@ -1,0 +1,26 @@
+body{
+  font-family: "Helvetica Neue", "Heiti TC", 微軟正黑體, "Microsoft JhengHei", sans-serif;
+  padding: 0;
+}
+iframe {
+  width: 1600px;
+  height: 950px;
+  border: 1px dashed #c1c1c3;
+  margin-top: 0;
+    margin-left: calc(50% - 800px);
+}
+div{
+  width: 1600px;
+  height: 950px;
+  margin-top: 25px;
+    margin-left: calc(50% - 800px);
+
+}
+h5 {
+  /* position: absolute;
+    top: -10px;
+    left: calc(50% - 60px); */
+    color: #8c979c;
+    display: block;
+    margin: 0 auto;
+  }

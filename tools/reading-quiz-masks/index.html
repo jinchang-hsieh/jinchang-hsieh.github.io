@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/images/icon-reading.svg" />
+    <title>JIN CHANG HSIEH</title>
+
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.min.css" rel="stylesheet" />
+    <link href="css/sweetalert2.css" rel="stylesheet" />
+    <link href="css/layout.css?v=2" rel="stylesheet" />
+    <link href="css/effects.css?v=1" rel="stylesheet" />
+    <link href="css/customer-feedbacks.css?v=1" rel="stylesheet" />
+    <style>
+      /* .swTitle{
+        color: yellow !important;
+      } */
+      .swTextContainer{
+        /* color: pink !important; */
+        text-align: left !important;
+        font-size: 1.3em !important;
+        margin: 2em !important;
+      }
+      /* .swContainer{
+        min-height: 300px;
+      } */
+
+    </style>
+  </head>
+  <body>
+    <div id="wrapper" class="exam-body-section">
+      <div class="d-flex" >
+        <div class="d-flex" style="flex: 1; flex-wrap: wrap;" :class="currentReadingArticle.layoutCssClass">
+          
+          <div class="row ml-3 pr-3 article-tab-area">
+            <div class="buttons mb-3 mt-3">
+              <button v-for="(item, idx) in availabelArticles" @click="showArticle(item)" type="button" class="btn" :class="{active: (item.key === currentReadingArticle.key), 'btn-flash-background': item.ifHighlightToggleButton, 'btn-outline-success': !item.ifHighlightToggleButton}">
+                {{item.title}}
+              </button>
+            </div>
+          </div>
+
+          <div class="row ml-3 pr-3 url-area">
+            <div class="col-auto">
+              <label for="staticUrl" class="col-form-label">URL:</label>
+            </div>
+            <div class="col">
+              <input type="text" readonly class="form-control" id="staticUrl" :value="currentReadingArticle.url">
+            </div>
+          </div>
+
+          <div class="icon-area">
+            <div class="icon-item">
+              <img src="./assets/img/svg/comment.svg" alt="" />
+              <p>2</p>
+            </div>
+            <div class="icon-item">
+              <img src="./assets/img/svg/star.svg" alt="" />
+              <p>10</p>
+            </div>
+            <div class="icon-item">
+              <img src="./assets/img/svg/bookmarks.svg" alt="" />
+              <p>7</p>
+            </div>
+            <div class="icon-item">
+              <img src="./assets/img/svg/format_size.svg" alt="" />
+              <p>大</p>
+            </div>
+            <div class="icon-item">
+              <img src="./assets/img/svg/share.svg" alt="" />
+              <p>分享</p>
+            </div>
+            <div class="icon-item">
+              <img src="./assets/img/svg/print.svg" alt="" />
+              <p>友善列印</p>
+            </div>
+            <div class="icon-item">
+              <img src="./assets/img/svg/translate.svg" alt="" />
+              <p>繁 | 简</p>
+            </div>
+  
+          </div>
+  
+          <div class="content">
+            <div class="blog-cont">
+              <!-- <div class="buttons mb-3">
+                <button v-for="(item, idx) in availabelArticles" @click="showArticle(item)" type="button" class="btn" :class="{active: (item.key === currentReadingArticle.key), 'btn-flash-background': item.ifHighlightToggleButton, 'btn-outline-success': !item.ifHighlightToggleButton}">
+                  {{item.title}}
+                </button>
+              </div> -->
+              
+                <blog-holder
+                v-if="true" 
+                :key="currentReadingArticle.key"
+                :title="currentReadingArticle.title"
+                :publish-info="currentReadingArticle.publishInfo"
+                :author="currentReadingArticle.author"
+                :content="currentReadingArticle.content"
+                :message-list="currentReadingArticle.messageList"
+                :tags="currentReadingArticle.tags"
+                :current-quiz="currentQuiz.quizObject"
+                @toggle-article="toggleArticle"
+              ></blog-holder>
+  
+              <frontpage-holder
+                v-if="false"
+                :key="currentReadingArticle.key"
+                :title="currentReadingArticle.title"
+                :publish-info="currentReadingArticle.publishInfo"
+                :author="currentReadingArticle.author"
+                :content="currentReadingArticle.content"
+                :message-list="currentReadingArticle.messageList"
+                :tags="currentReadingArticle.tags"
+                :current-quiz="currentQuiz.quizObject"
+                @toggle-article="toggleArticle"
+              ></blog-holder>
+  
+  
+            </div>
+  
+            <!-- <div class="ad-area">
+              <div class="ad-item">
+                <img src="./assets/img/ad1-1.jpg" alt="" />
+                <p class="text-muted small">黑五手機特價</p>
+              </div>
+              <div class="ad-item">
+                <img src="./assets/img/ad2-1.jpg" alt="" />
+                <p class="text-muted small">多媒體簡訊前100則免費！</p>
+              </div>
+            </div> -->
+          </div>
+        </div>
+        
+
+        <div class="answer-area">
+          <h5 class="my-3 text-light">作答區</h5>
+          <p class="text-light" v-html="currentQuiz.quizObject.leadingText">
+          </p>
+          <p class="text-light">
+            {{(currentQuiz.index+1)}}. <span v-html="currentQuiz.quizObject.title"></span>
+          </p>
+
+          <ul class="list-group" v-if="currentQuiz.quizObject.type === 'singleChoose'">
+            <li v-for="(item, idx) in currentQuiz.quizObject.quiz" class="list-group-item" :key="item.text">
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  
+                  v-bind:id="'quiz'+idx" 
+                  name="quiz" 
+                  v-bind:value="(idx + 1)" 
+                  @click="singleChooseClick($event)" 
+                  :checked="(item.ifUserChecked)"
+                />
+                <label class="form-check-label" v-bind:for="'quiz'+idx">
+                  {{(idx+1)}} {{item.text}}
+                </label>
+              </div>
+            </li>
+          </ul>
+          <!-- <textarea class="form-control" v-else @input="singleChooseClick($event)" :key="currentQuiz.index">{{currentQuiz.quizObject.usersAnswer}}</textarea> -->
+          <textarea class="form-control" v-else-if="currentQuiz.quizObject.type === 'text'" @input="singleChooseClick($event)" :key="currentQuiz.index" style="height: 30%;">{{this.textQuizInnerHint}}</textarea>
+          <div v-else>
+            <!-- {{(currentQuiz.quizObject.usersAnswer == null)? 'a' : 'b'}} -->
+            <select class="form-control" @change="singleChooseClick($event)" :key="currentQuiz.index" v-model="currentQuiz.quizObject.usersAnswer">
+              <option value="">--請選擇--</option>
+              <option v-for="(item, idx) in currentQuiz.quizObject.quiz" :key="item.text" :value="item.text">
+                {{item.text}}
+              </option>
+            </select>
+            <table class="table table-primary table-bordered mt-2">
+              <thead>
+                <tr>
+                  <td v-for="(item, idx) in currentQuiz.quizObject.table.header">{{item}}</td>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(item, idx) in currentQuiz.quizObject.table.answerRowList">
+                  <td v-for="txt in item">{{txt}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <button class="btn btn-lg btn-info btn-block my-3" @click="nextQuiz()" v-if="!ifBlockEditing">
+            {{(this.currentQuiz.index == (this.quizes.length - 1)) ? "完成作答" : "下一題"}}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      var _isDone = 0;
+      function is_done(){
+        console.log(`called is_done outside: ${_isDone}`);
+        return _isDone;
+      }
+      function save_answer(){
+        console.log('called save_answer outside');
+      }
+    </script>
+    <script src="js/sweetalert2-11.6.15.js"></script>
+    <script src="js/jquery-3.6.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/vue3.js?v=3"></script>
+    <script src="js/apis.js?v=12"></script>
+    <script src="js/config.js?v=1"></script>
+    <script type="module" src="js/components/blog.js?v=1"></script>
+    <script type="module" src="js/app.js?v=17"></script>
+    <script>
+      let urlSearchParams = new URLSearchParams(window.location.search);
+      let ifBlockEditing = urlSearchParams.getAll("ifBlockEditing").toString();
+
+      if(ifBlockEditing !== 'true'){
+        Swal.fire({
+          // title:
+          //   "大自然擁有許多寶貴的資源，但身為消費者的人們，是否留心資源來自哪裡?是否有消失的一天?",
+          html: "COVID-19疫情的爆發，改變了你我的生活。面對「是否人人都該戴口罩」這個議題，不同的人有著不同的看法。想像一下，你的老師希望你先閱讀兩位作者對於戴口罩的不同想法，比較他們的觀點，並思考自己的立場。<br>你將閱讀的第一篇文章，是一位熱愛運動的作者所撰寫的部落格文章。請點擊開始閱讀。",
+          confirmButtonText: "開始閱讀",
+          width: '60em',
+            customClass: {
+              htmlContainer: 'swTextContainer',
+            }, 
+          backdrop: 'rgba(0, 0, 0, 0.8)'
+        });
+      }
+    </script>
+  </body>
+</html>

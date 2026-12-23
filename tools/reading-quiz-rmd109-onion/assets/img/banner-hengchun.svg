@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="45%" stop-color="#fcd9a1"/>
+      <stop offset="75%" stop-color="#f8a561"/>
+      <stop offset="100%" stop-color="#e07a3f"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff7cd"/>
+      <stop offset="60%" stop-color="#fde68a" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mountainBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c3f2e"/>
+      <stop offset="100%" stop-color="#5b2d21"/>
+    </linearGradient>
+    <linearGradient id="mountainFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4b6b3f"/>
+      <stop offset="100%" stop-color="#2f4726"/>
+    </linearGradient>
+    <linearGradient id="field1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c9b4a"/>
+      <stop offset="100%" stop-color="#5a7a2f"/>
+    </linearGradient>
+    <linearGradient id="field2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9bb85d"/>
+      <stop offset="100%" stop-color="#6d8938"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1200" height="400" fill="url(#sky)"/>
+
+  <!-- Sun glow + sun -->
+  <circle cx="900" cy="150" r="180" fill="url(#sunGlow)"/>
+  <circle cx="900" cy="150" r="70" fill="#fff3b0"/>
+  <circle cx="900" cy="150" r="56" fill="#fde68a"/>
+
+  <!-- Distant clouds -->
+  <g fill="#ffffff" opacity="0.55">
+    <ellipse cx="180" cy="70" rx="60" ry="10"/>
+    <ellipse cx="220" cy="62" rx="40" ry="8"/>
+    <ellipse cx="500" cy="90" rx="55" ry="9"/>
+    <ellipse cx="540" cy="82" rx="36" ry="7"/>
+    <ellipse cx="1080" cy="80" rx="46" ry="8"/>
+  </g>
+
+  <!-- Flying birds -->
+  <g fill="none" stroke="#4b2e1e" stroke-width="2" stroke-linecap="round">
+    <path d="M 420 110 q 6 -6 12 0 q 6 -6 12 0"/>
+    <path d="M 460 125 q 5 -5 10 0 q 5 -5 10 0"/>
+    <path d="M 650 100 q 5 -5 10 0 q 5 -5 10 0"/>
+  </g>
+
+  <!-- Distant mountain range (背景山) -->
+  <path d="M 0 230
+           L 100 175 L 160 205 L 240 155 L 320 195 L 410 160 L 490 200
+           L 570 170 L 660 205 L 740 165 L 820 200 L 910 170 L 990 205
+           L 1080 175 L 1200 200 L 1200 260 L 0 260 Z"
+        fill="url(#mountainBack)" opacity="0.75"/>
+
+  <!-- Middle mountain (較深的輪廓) -->
+  <path d="M 0 265
+           L 80 230 L 160 250 L 260 215 L 340 245 L 430 220 L 520 250
+           L 610 225 L 700 255 L 790 230 L 880 260 L 970 235 L 1060 260
+           L 1150 240 L 1200 250 L 1200 290 L 0 290 Z"
+        fill="url(#mountainFront)" opacity="0.85"/>
+
+  <!-- Ocean strip (遠處海洋) -->
+  <rect x="0" y="280" width="1200" height="14" fill="#4a8fa8" opacity="0.45"/>
+  <g stroke="#ffffff" stroke-width="1" opacity="0.5">
+    <line x1="80" y1="286" x2="130" y2="286"/>
+    <line x1="320" y1="288" x2="380" y2="288"/>
+    <line x1="620" y1="286" x2="680" y2="286"/>
+    <line x1="920" y1="288" x2="980" y2="288"/>
+    <line x1="1100" y1="286" x2="1160" y2="286"/>
+  </g>
+
+  <!-- Rear field layer -->
+  <path d="M 0 294 Q 300 282 600 294 T 1200 292 L 1200 330 L 0 330 Z" fill="url(#field1)"/>
+
+  <!-- Front onion field (rows) -->
+  <path d="M 0 322 Q 300 310 600 322 T 1200 320 L 1200 400 L 0 400 Z" fill="url(#field2)"/>
+
+  <!-- Field rows (curved soil lines) -->
+  <g fill="none" stroke="#3a4f1a" stroke-width="2.5" opacity="0.55">
+    <path d="M 0 338 Q 300 328 600 338 T 1200 336"/>
+    <path d="M 0 354 Q 300 344 600 354 T 1200 352"/>
+    <path d="M 0 372 Q 300 362 600 372 T 1200 370"/>
+    <path d="M 0 392 Q 300 382 600 392 T 1200 390"/>
+  </g>
+
+  <!-- Scattered onion bulbs in foreground -->
+  <g>
+    <!-- Row 1 -->
+    <g fill="#f5d28f" stroke="#8b5a2b" stroke-width="1">
+      <ellipse cx="60" cy="338" rx="10" ry="7"/>
+      <ellipse cx="140" cy="336" rx="10" ry="7"/>
+      <ellipse cx="230" cy="338" rx="10" ry="7"/>
+      <ellipse cx="320" cy="336" rx="10" ry="7"/>
+      <ellipse cx="410" cy="338" rx="10" ry="7"/>
+      <ellipse cx="520" cy="336" rx="10" ry="7"/>
+      <ellipse cx="620" cy="338" rx="10" ry="7"/>
+      <ellipse cx="720" cy="336" rx="10" ry="7"/>
+      <ellipse cx="820" cy="338" rx="10" ry="7"/>
+      <ellipse cx="920" cy="336" rx="10" ry="7"/>
+      <ellipse cx="1020" cy="338" rx="10" ry="7"/>
+      <ellipse cx="1120" cy="336" rx="10" ry="7"/>
+    </g>
+    <!-- Row 2 (larger) -->
+    <g fill="#fbd88c" stroke="#8b5a2b" stroke-width="1.2">
+      <ellipse cx="100" cy="360" rx="14" ry="10"/>
+      <ellipse cx="200" cy="362" rx="14" ry="10"/>
+      <ellipse cx="290" cy="360" rx="13" ry="9"/>
+      <ellipse cx="380" cy="362" rx="14" ry="10"/>
+      <ellipse cx="470" cy="360" rx="13" ry="9"/>
+      <ellipse cx="580" cy="362" rx="14" ry="10"/>
+      <ellipse cx="680" cy="360" rx="13" ry="9"/>
+      <ellipse cx="780" cy="362" rx="14" ry="10"/>
+      <ellipse cx="880" cy="360" rx="13" ry="9"/>
+      <ellipse cx="980" cy="362" rx="14" ry="10"/>
+      <ellipse cx="1080" cy="360" rx="14" ry="10"/>
+      <ellipse cx="1160" cy="362" rx="13" ry="9"/>
+    </g>
+    <!-- Row 3 (largest, closest) -->
+    <g fill="#f5d28f" stroke="#6a3f14" stroke-width="1.4">
+      <ellipse cx="60" cy="388" rx="18" ry="12"/>
+      <ellipse cx="170" cy="390" rx="18" ry="12"/>
+      <ellipse cx="280" cy="388" rx="18" ry="12"/>
+      <ellipse cx="390" cy="390" rx="18" ry="12"/>
+      <ellipse cx="500" cy="388" rx="18" ry="12"/>
+      <ellipse cx="620" cy="390" rx="18" ry="12"/>
+      <ellipse cx="740" cy="388" rx="18" ry="12"/>
+      <ellipse cx="860" cy="390" rx="18" ry="12"/>
+      <ellipse cx="980" cy="388" rx="18" ry="12"/>
+      <ellipse cx="1100" cy="390" rx="18" ry="12"/>
+    </g>
+    <!-- Onion tops (green stalks) -->
+    <g fill="none" stroke="#4d7c0f" stroke-width="2.5" stroke-linecap="round">
+      <path d="M 60 378 q 0 -10 4 -14"/>
+      <path d="M 170 380 q 0 -10 4 -14"/>
+      <path d="M 280 378 q 0 -10 4 -14"/>
+      <path d="M 390 380 q 0 -10 4 -14"/>
+      <path d="M 500 378 q 0 -10 4 -14"/>
+      <path d="M 620 380 q 0 -10 4 -14"/>
+      <path d="M 740 378 q 0 -10 4 -14"/>
+      <path d="M 860 380 q 0 -10 4 -14"/>
+      <path d="M 980 378 q 0 -10 4 -14"/>
+      <path d="M 1100 380 q 0 -10 4 -14"/>
+    </g>
+  </g>
+
+  <!-- Palm tree silhouette on far left (恆春意象) -->
+  <g transform="translate(90 260)">
+    <rect x="-3" y="0" width="6" height="40" fill="#3a2718"/>
+    <path d="M 0 0 q -20 -14 -30 -6 q 14 -2 24 4 z" fill="#2f4726"/>
+    <path d="M 0 0 q 20 -14 30 -6 q -14 -2 -24 4 z" fill="#2f4726"/>
+    <path d="M 0 0 q -12 -20 -4 -28 q 4 14 8 22 z" fill="#3f5e30"/>
+    <path d="M 0 0 q 12 -20 4 -28 q -4 14 -8 22 z" fill="#3f5e30"/>
+  </g>
+  <g transform="translate(1140 270)">
+    <rect x="-3" y="0" width="6" height="30" fill="#3a2718"/>
+    <path d="M 0 0 q -16 -10 -24 -4 q 12 -2 20 4 z" fill="#2f4726"/>
+    <path d="M 0 0 q 16 -10 24 -4 q -12 -2 -20 4 z" fill="#2f4726"/>
+    <path d="M 0 0 q -10 -16 -3 -22 q 3 10 6 16 z" fill="#3f5e30"/>
+  </g>
+</svg>

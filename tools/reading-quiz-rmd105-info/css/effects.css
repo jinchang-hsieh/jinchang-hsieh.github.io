@@ -1,0 +1,17 @@
+body{
+  font-size: 18px;
+}
+.btn-flash-background{
+  background-color: yellow;
+  animation: blinker 1s linear infinite;
+}
+@keyframes blinker {
+  /* 10% {
+    opacity: 0;
+  } */
+  0%		{ background-color: #0bf716;}
+  /* 25%		{ background-color: #1056c0;} */
+  50%		{ background-color: #eaddde;}
+  /* 75%		{ background-color: #254878;} */
+  100%  { background-color: #ee9a9a;}
+}

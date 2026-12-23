@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Specification — RMD105 "Messages & Archives"</title>
+  <style>
+    :root {
+      --bg: #FFF9F4;
+      --bg-card: #ffffff;
+      --text: #1a1a2e;
+      --text-muted: #6b7280;
+      --accent: #F97316;
+      --border: #f0e4d4;
+      --row-even: #fdf7ef;
+      --teal: #006266;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, 'Segoe UI', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 48px 24px 64px;
+      line-height: 1.65;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .back-link { display: inline-block; font-size: 0.9rem; color: var(--text-muted); text-decoration: none; margin-bottom: 24px; }
+    .back-link:hover { color: var(--accent); }
+    h1 { font-size: clamp(1.6rem, 3vw + 0.5rem, 2.2rem); font-weight: 900; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .subtitle { font-size: 1rem; color: var(--text-muted); margin: 0 0 32px; font-style: italic; }
+    h2 { font-size: 1.1rem; font-weight: 700; margin: 36px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--border); color: var(--teal); }
+    p { margin: 0 0 16px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 28px; }
+    .meta b { color: var(--text); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 0.92rem; }
+    th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    th { background: var(--teal); color: #ffffff; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.02em; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: var(--row-even); }
+    tbody tr:last-child td { border-bottom: none; }
+    td.num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+    td.code { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.85rem; }
+    .scope-within { color: #065f46; font-weight: 600; }
+    .scope-cross { color: #c2410c; font-weight: 600; }
+    .answer-rubric { font-style: italic; color: var(--text-muted); font-size: 0.85rem; }
+    .legend { margin-top: 32px; padding: 20px 24px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+    .legend h3 { font-size: 0.95rem; font-weight: 700; margin: 0 0 12px; color: var(--teal); }
+    .legend dl { margin: 0; font-size: 0.88rem; }
+    .legend dt { font-weight: 700; color: var(--accent); float: left; width: 50px; clear: left; }
+    .legend dd { margin: 0 0 8px 60px; color: var(--text-muted); }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-muted); text-align: center; }
+    footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 640px) {
+      body { padding: 24px 14px 48px; }
+      th, td { padding: 10px; font-size: 0.82rem; }
+      .legend dt { width: 44px; }
+      .legend dd { margin-left: 52px; }
+    }
+    .cc-framework { margin-top: 40px; padding: 24px 28px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+    .cc-framework h2 { font-size: 1.1rem; font-weight: 700; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--border); color: var(--teal); }
+    .cc-framework .framework-intro { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 20px; line-height: 1.6; }
+    .cc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .cc-card { background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 6px; padding: 14px 16px; }
+    .cc-card .cc-label { display: inline-block; background: var(--teal); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 3px; margin-bottom: 8px; }
+    .cc-card h4 { margin: 0 0 8px; font-size: 0.92rem; font-weight: 700; line-height: 1.35; color: var(--text); }
+    .cc-card p { margin: 0 0 6px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
+    .cc-card .cc-codes { font-size: 0.78rem; color: var(--text); margin-top: 4px; }
+    .cc-card .cc-codes b { color: var(--accent); }
+    .cc-framework h3 { font-size: 0.95rem; font-weight: 700; margin: 28px 0 12px; color: var(--teal); }
+    .cc-framework dl { margin: 0; font-size: 0.88rem; }
+    .cc-framework dt { font-weight: 700; color: var(--accent); float: left; width: 40px; clear: left; }
+    .cc-framework dd { margin: 0 0 10px 48px; color: var(--text-muted); line-height: 1.6; }
+    .cc-framework dd .cc-tag { display: inline-block; background: #e6f0ef; color: var(--teal); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; padding: 1px 6px; border-radius: 3px; margin-right: 6px; vertical-align: 1px; }
+    .cc-framework footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="./index.html" class="back-link">&larr; Back to the quiz</a>
+    <h1>Item Specification</h1>
+    <p class="subtitle">RMD105 "Messages &amp; Archives" — Grade 3</p>
+
+    <h2>Item-by-item table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Item Set</th>
+          <th>#</th>
+          <th>Type</th>
+          <th>Answer</th>
+          <th>Scope</th>
+          <th>Cognitive-Process Indicator</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>RMD105 Info</td>
+          <td class="num">Q1</td>
+          <td>Multiple choice (4 options)</td>
+          <td class="num">4</td>
+          <td class="scope-within">Within-text</td>
+          <td><span class="code">2.3</span> Locate explicit information that is relevant to a specific goal.</td>
+        </tr>
+        <tr>
+          <td>RMD105 Info</td>
+          <td class="num">Q2</td>
+          <td>Multiple choice (4 options)</td>
+          <td class="num">3</td>
+          <td class="scope-within">Within-text</td>
+          <td><span class="code">3.4</span> Directly compare or combine explicit (within-text) information to derive a conclusion.</td>
+        </tr>
+        <tr>
+          <td>RMD105 Info</td>
+          <td class="num">Q3</td>
+          <td>Multiple choice (4 options)</td>
+          <td class="num">4</td>
+          <td class="scope-cross">Cross-text</td>
+          <td><span class="code">4.6 · CC3</span> Identify linguistic features such as text structure or writing technique (recognition-level).</td>
+        </tr>
+        <tr>
+          <td>RMD105 Info</td>
+          <td class="num">Q4</td>
+          <td>Multiple choice (4 options)</td>
+          <td class="num">2</td>
+          <td class="scope-cross">Cross-text</td>
+          <td><span class="code">4.1</span> Integrate the key points of the text to infer the main idea or general principle.</td>
+        </tr>
+        <tr>
+          <td>RMD105 Info</td>
+          <td class="num">Q5</td>
+          <td>Constructed response</td>
+          <td class="answer-rubric">Scoring rubric</td>
+          <td class="scope-cross">Cross-text</td>
+          <td><span class="code">4.4</span> Explain abstract or implicit meaning, or the relationships among fragmented pieces of information, supported by evidence from the text.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="cc-framework">
+      <h2>Cognitive Component Framework (CC1–CC4)</h2>
+      <p class="framework-intro">Adapted from Hsieh, Chen, Tzeng, &amp; Chen (2025, <i>Psychological Testing</i>, 72(2), 205–237). The four cognitive components define increasing depths of multiple-text comprehension. The fine-grained 2.x / 3.x / 4.x / 5.x indicators in the table above map onto them as shown below.</p>
+
+      <div class="cc-grid">
+        <div class="cc-card">
+          <div class="cc-label">CC1</div>
+          <h4>Retrieval of explicit stated intra-textual information</h4>
+          <p>Directly retrieve explicitly stated units or propositions — people, events, time, place, objects, and explicit ideas or arguments — without the need for inference or interpretation.</p>
+          <p class="cc-codes">Maps to: <b>2.2</b>, <b>2.3</b></p>
+        </div>
+        <div class="cc-card">
+          <div class="cc-label">CC2</div>
+          <h4>Inference and generalization of intra- and cross-textual information</h4>
+          <p>Beyond explicit extraction, learners produce direct or bridging inferences linking multiple propositional meanings — literal main ideas, common denominators, and specific message associations.</p>
+          <p class="cc-codes">Maps to: <b>3.1</b>, <b>3.2</b>, <b>3.4</b>, <b>3.5</b></p>
+        </div>
+        <div class="cc-card">
+          <div class="cc-label">CC3</div>
+          <h4>Integration of intra- and cross-textual messages for inference and explanation</h4>
+          <p>Complex inferences that surpass explicit messages — integrating background knowledge with the text to derive main ideas, general principles, or abstract / implicit meanings.</p>
+          <p class="cc-codes">Maps to: <b>4.1</b>, <b>4.2</b>, <b>4.4</b>, <b>4.6</b></p>
+        </div>
+        <div class="cc-card">
+          <div class="cc-label">CC4</div>
+          <h4>Evaluation and reflection beyond the text</h4>
+          <p>Interpret the text as a whole — analyze the author’s purpose, perspective, style, and credibility, and present one’s own position or reflection on the arguments and implications.</p>
+          <p class="cc-codes">Maps to: <b>5.1</b></p>
+        </div>
+      </div>
+
+      <h3>Indicator reference (mapped to CC1–CC4)</h3>
+      <dl>
+        <dt>2.2</dt><dd><b class="cc-tag">CC1</b>Directly locate explicitly stated ideas or arguments.</dd>
+        <dt>2.3</dt><dd><b class="cc-tag">CC1</b>Locate explicit information that is relevant to a specific goal.</dd>
+        <dt>3.1</dt><dd><b class="cc-tag">CC2</b>Infer the meaning of specific words/phrases, or pronoun–referent relations, from context.</dd>
+        <dt>3.2</dt><dd><b class="cc-tag">CC2</b>Directly infer the literal meaning or main points of the text.</dd>
+        <dt>3.4</dt><dd><b class="cc-tag">CC2</b>Directly compare or combine explicit (within-text) information to derive a conclusion.</dd>
+        <dt>3.5</dt><dd><b class="cc-tag">CC2</b>Directly describe or gather explicitly stated information, ideas, or features across propositions (within or across texts) to form a coherent surface representation.</dd>
+        <dt>4.1</dt><dd><b class="cc-tag">CC3</b>Integrate the key points of the text to infer the main idea or general principle.</dd>
+        <dt>4.2</dt><dd><b class="cc-tag">CC3</b>Compare complex, fragmentary, or abstract ideas and concepts across texts for similarity or difference.</dd>
+        <dt>4.4</dt><dd><b class="cc-tag">CC3</b>Explain abstract or implicit meaning, or the relationships among fragmented pieces of information, supported by evidence from the text.</dd>
+        <dt>4.6</dt><dd><b class="cc-tag">CC3</b>Identify linguistic features such as text structure or writing technique (recognition-level, as distinct from the evaluative analysis at 5.1).</dd>
+        <dt>5.1</dt><dd><b class="cc-tag">CC4</b>Analyze and evaluate the reasonableness of the arguments or viewpoints in the text, and state one’s own position or viewpoint with justification.</dd>
+      </dl>
+
+    </section>
+
+  </div>
+</body>
+</html>

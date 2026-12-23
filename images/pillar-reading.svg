@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <!-- Reading/Digital/Wellbeing placeholder -->
+  <circle cx="120" cy="120" r="100" fill="#EBF4FF" stroke="#2b6cb0" stroke-width="2"/>
+  <!-- Open book -->
+  <path d="M70 150 L70 85 Q95 75 120 85 Q145 75 170 85 L170 150" stroke="#1a365d" stroke-width="2.5" fill="none"/>
+  <line x1="120" y1="85" x2="120" y2="150" stroke="#1a365d" stroke-width="2"/>
+  <!-- Book pages (left) -->
+  <line x1="82" y1="95" x2="112" y2="92" stroke="#2b6cb0" stroke-width="1.5" opacity="0.6"/>
+  <line x1="82" y1="107" x2="112" y2="104" stroke="#2b6cb0" stroke-width="1.5" opacity="0.6"/>
+  <line x1="82" y1="119" x2="112" y2="116" stroke="#2b6cb0" stroke-width="1.5" opacity="0.6"/>
+  <!-- Book pages (right) -->
+  <line x1="128" y1="92" x2="158" y2="95" stroke="#2b6cb0" stroke-width="1.5" opacity="0.6"/>
+  <line x1="128" y1="104" x2="158" y2="107" stroke="#2b6cb0" stroke-width="1.5" opacity="0.6"/>
+  <line x1="128" y1="116" x2="158" y2="119" stroke="#2b6cb0" stroke-width="1.5" opacity="0.6"/>
+  <!-- Screen/tablet overlay -->
+  <rect x="140" y="48" width="50" height="38" rx="4" fill="white" stroke="#1a365d" stroke-width="2"/>
+  <rect x="145" y="53" width="40" height="24" rx="2" fill="#EBF4FF"/>
+  <line x1="150" y1="60" x2="178" y2="60" stroke="#2b6cb0" stroke-width="1.5"/>
+  <line x1="150" y1="67" x2="172" y2="67" stroke="#2b6cb0" stroke-width="1.5"/>
+  <!-- WiFi/digital signal -->
+  <path d="M160 45 Q165 38 170 45" stroke="#2b6cb0" stroke-width="1.5" fill="none"/>
+  <path d="M156 42 Q165 32 174 42" stroke="#2b6cb0" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <!-- Heart/wellbeing -->
+  <path d="M65 55 C65 45 80 45 80 55 C80 45 95 45 95 55 C95 70 80 80 80 80 C80 80 65 70 65 55Z" fill="#2b6cb0" opacity="0.25" stroke="#1a365d" stroke-width="1.5"/>
+</svg>

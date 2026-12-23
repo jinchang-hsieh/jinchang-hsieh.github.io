@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+	<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<title>HTML 5 Quiz Sample</title>
+	<!-- <style type="text/css">
+		body{
+			font-family: "Helvetica Neue", "Heiti TC", 微軟正黑體, "Microsoft JhengHei", sans-serif;
+		}
+		iframe {
+			width: 1140px;
+			height: 644px;
+			border: 1px dashed #c1c1c3;
+			margin-top: 25px;
+    		margin-left: calc(50% - 570px);
+		}
+		div{
+			width: 1140px;
+			height: 644px;
+			margin-top: 25px;
+    		margin-left: calc(50% - 570px);
+
+		}
+		h5 {
+			position: absolute;
+		    top: -10px;
+		    left: calc(50% - 60px);
+		    color: #8c979c;
+			}
+	</style> -->
+	<link
+      href="css/iframe.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+
+</head>
+<body style="background-color: black;">
+	<iframe src="" id="quizFrame" style="background-color: white;"></iframe>
+
+	<div>
+		<h5>iframe 1660 x 950px</h5>
+		<!-- <input type="button" onclick="click2SaveChange()" value="call save_change"></input>
+		<input type="button" onclick="click2IsDone()" value="call is_done"></input>	 -->
+		<input type="button" onclick="newTest()" value="新測試"></input>
+		<input type="button" onclick="correctTest()" value="閱卷"></input>
+	</div>
+	<script src="js/jquery-3.6.1.min.js"></script>
+	<script>
+		//let domQuizFrame = document.getElementById("quizFrame").contentWindow.Reset();
+		function click2SaveChange(){
+
+			document.getElementById("quizFrame").contentWindow.save_change();
+		//window.frames['quizFrame'].save_change();
+		}
+		function click2IsDone(){
+			let ifDone = document.getElementById("quizFrame").contentWindow.is_done();
+			if(ifDone){
+				alert('完成填寫');
+			}else{
+				alert('尚未填寫完成');
+			}
+		//window.frames['quizFrame'].save_change();
+		}
+
+		var t = null;
+		function newTest(){
+			t = new Date().getTime();
+			console.log(t);
+			$('#quizFrame').attr('src', `index.html?token=${t}`);
+		}
+		function correctTest(){
+			console.log(t);
+			$('#quizFrame').attr('src', `correcting.html?token=${t}`);
+		}
+		newTest();
+	</script>
+</body>
+</html>

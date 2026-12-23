@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyPN" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#skyPN)"/>
+
+  <!-- Sun -->
+  <circle cx="340" cy="60" r="24" fill="#fde047"/>
+
+  <!-- Clouds -->
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="70" cy="55" rx="24" ry="9"/>
+    <ellipse cx="90" cy="50" rx="18" ry="7"/>
+    <ellipse cx="220" cy="75" rx="22" ry="8"/>
+  </g>
+
+  <!-- Grass ground -->
+  <rect x="0" y="230" width="400" height="170" fill="#65a30d"/>
+  <!-- Grass texture -->
+  <g stroke="#4d7c0f" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M 20 230 L 20 238 M 30 230 L 32 240 M 45 230 L 44 238 M 60 230 L 62 240 M 75 230 L 75 238"/>
+    <path d="M 310 230 L 310 238 M 325 230 L 327 240 M 345 230 L 343 238 M 365 230 L 367 240 M 380 230 L 380 238"/>
+    <path d="M 120 235 L 120 243 M 140 236 L 142 246 M 260 235 L 260 243 M 280 236 L 282 246"/>
+  </g>
+
+  <!-- Small flowers -->
+  <g>
+    <circle cx="30" cy="360" r="3" fill="#fff"/>
+    <circle cx="30" cy="360" r="1.5" fill="#fde047"/>
+    <circle cx="55" cy="380" r="3" fill="#f472b6"/>
+    <circle cx="55" cy="380" r="1.5" fill="#fde047"/>
+    <circle cx="360" cy="370" r="3" fill="#fff"/>
+    <circle cx="360" cy="370" r="1.5" fill="#fde047"/>
+    <circle cx="335" cy="385" r="3" fill="#f472b6"/>
+    <circle cx="335" cy="385" r="1.5" fill="#fde047"/>
+  </g>
+
+  <!-- Picnic blanket (checkered) -->
+  <g transform="translate(200 310)">
+    <ellipse cx="0" cy="0" rx="160" ry="12" fill="#000" opacity="0.12"/>
+    <rect x="-150" y="-10" width="300" height="80" fill="#dc2626" rx="4"/>
+    <!-- Checker pattern -->
+    <g fill="#ffffff" opacity="0.35">
+      <rect x="-150" y="-10" width="30" height="30"/>
+      <rect x="-90" y="-10" width="30" height="30"/>
+      <rect x="-30" y="-10" width="30" height="30"/>
+      <rect x="30" y="-10" width="30" height="30"/>
+      <rect x="90" y="-10" width="30" height="30"/>
+      <rect x="-120" y="20" width="30" height="30"/>
+      <rect x="-60" y="20" width="30" height="30"/>
+      <rect x="0" y="20" width="30" height="30"/>
+      <rect x="60" y="20" width="30" height="30"/>
+      <rect x="120" y="20" width="30" height="30"/>
+      <rect x="-150" y="50" width="30" height="20"/>
+      <rect x="-90" y="50" width="30" height="20"/>
+      <rect x="-30" y="50" width="30" height="20"/>
+      <rect x="30" y="50" width="30" height="20"/>
+      <rect x="90" y="50" width="30" height="20"/>
+    </g>
+  </g>
+
+  <!-- Teapot (left) -->
+  <g transform="translate(130 280)">
+    <!-- Pot body -->
+    <ellipse cx="0" cy="0" rx="28" ry="20" fill="#f5d28f" stroke="#78350f" stroke-width="2"/>
+    <ellipse cx="0" cy="-6" rx="28" ry="18" fill="#fde68a" stroke="#78350f" stroke-width="2"/>
+    <!-- Lid -->
+    <ellipse cx="0" cy="-22" rx="12" ry="3" fill="#d97706"/>
+    <circle cx="0" cy="-26" r="3" fill="#78350f"/>
+    <!-- Handle -->
+    <path d="M 26 -10 Q 40 -6 38 8" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+    <!-- Spout -->
+    <path d="M -28 -6 Q -42 -8 -40 4" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+    <!-- Steam -->
+    <path d="M -3 -32 Q 1 -40 -3 -46" stroke="#fff" stroke-width="2" fill="none" opacity="0.8" stroke-linecap="round"/>
+    <path d="M 3 -32 Q 7 -40 3 -46" stroke="#fff" stroke-width="2" fill="none" opacity="0.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Two tea cups -->
+  <g transform="translate(180 320)">
+    <path d="M -10 -8 L -8 8 Q -8 10 -6 10 L 6 10 Q 8 10 8 8 L 10 -8 Z" fill="#fde68a" stroke="#78350f" stroke-width="1.5"/>
+    <ellipse cx="0" cy="-8" rx="10" ry="2" fill="#a16207"/>
+  </g>
+  <g transform="translate(210 320)">
+    <path d="M -10 -8 L -8 8 Q -8 10 -6 10 L 6 10 Q 8 10 8 8 L 10 -8 Z" fill="#fde68a" stroke="#78350f" stroke-width="1.5"/>
+    <ellipse cx="0" cy="-8" rx="10" ry="2" fill="#a16207"/>
+  </g>
+
+  <!-- Wooden basket with onions -->
+  <g transform="translate(265 305)">
+    <!-- Basket body -->
+    <path d="M -32 -4 L -28 24 L 28 24 L 32 -4 Z" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+    <line x1="-30" y1="4" x2="30" y2="4" stroke="#78350f" stroke-width="1"/>
+    <line x1="-29" y1="12" x2="29" y2="12" stroke="#78350f" stroke-width="1"/>
+    <line x1="-28" y1="20" x2="28" y2="20" stroke="#78350f" stroke-width="1"/>
+    <!-- Onions heaped -->
+    <ellipse cx="-14" cy="-8" rx="10" ry="8" fill="#f5d28f" stroke="#c58236" stroke-width="1"/>
+    <path d="M -14 -16 Q -12 -22 -8 -18" stroke="#65a30d" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-12" rx="10" ry="8" fill="#fbd88c" stroke="#c58236" stroke-width="1"/>
+    <path d="M 0 -20 Q 3 -26 8 -22" stroke="#65a30d" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="14" cy="-8" rx="10" ry="8" fill="#f5d28f" stroke="#c58236" stroke-width="1"/>
+    <path d="M 14 -16 Q 17 -22 22 -18" stroke="#65a30d" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="40" text-anchor="middle" font-family="'Microsoft JhengHei', 'PingFang TC', sans-serif" font-size="26" font-weight="900" fill="#14532d">下鄉採蔥喝茶趣</text>
+  <text x="200" y="60" text-anchor="middle" font-family="'Microsoft JhengHei', 'PingFang TC', sans-serif" font-size="14" font-weight="600" fill="#14532d" opacity="0.8">在地食材料理野餐</text>
+</svg>

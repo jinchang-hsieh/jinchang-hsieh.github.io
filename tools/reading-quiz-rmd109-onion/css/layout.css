@@ -1,0 +1,38 @@
+.article-tab-area{
+  min-width: 100%; flex: 1;
+}
+.url-area{
+  min-width: 100%; flex: 1;
+}
+.answer-area {
+  order: 99;
+}
+
+.layout-blog .icon-area {
+  order: 1;
+}
+.layout-blog .content {
+  order: 2;
+}
+
+.layout-news .icon-area {
+  order: 3;
+}
+.layout-news .icon-area img,
+.layout-news .face img,
+.layout-news .tags img,
+.layout-news .content .card img {
+  /* filter: invert(12%) sepia(63%) saturate(6234%) hue-rotate(246deg) brightness(87%) contrast(156%); */
+  filter: invert(68%) sepia(89%) saturate(929%) hue-rotate(321deg)
+    brightness(99%) contrast(104%);
+}
+/* .layout-news .content{
+        order: 2;
+    } */
+
+.layout-company .icon-area {
+  display: none;
+}
+/* .layout-company .content .card {
+  display: none;
+} */
